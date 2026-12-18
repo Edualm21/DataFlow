@@ -1,0 +1,39 @@
+[project]
+name = "dataflow"
+version = "0.1.0"
+description = "API para upload, validação, conversão e consulta de arquivos (CSV, JSON, XLSX)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.0.0",
+    "openpyxl>=3.1.0",
+    "python-multipart>=0.0.9",
+    "aiosqlite>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "memory-profiler>=0.61.0",
+    "line-profiler>=4.1.0",
+]
+
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*", "profiling/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
